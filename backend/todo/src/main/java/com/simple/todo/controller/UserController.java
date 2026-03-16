@@ -5,8 +5,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,6 +16,7 @@ import org.slf4j.LoggerFactory;
 import com.simple.todo.model.User;
 import com.simple.todo.service.UserService;
 
+import com.simple.todo.api.ApiResponse;
 @RestController
 @RequestMapping("/api/user")
 public class UserController {
@@ -24,21 +27,23 @@ public class UserController {
         this.userService = userService;
     }
 
-    @GetMapping("/{id}")
-    public User getUserById(@PathVariable("id") String id){ 
-        User obtainedUser = userService.getUserById(id);
-        userLogger.info(obtainedUser.getEmail());
+    @GetMapping("/{userId}")
+    public User getUserById(@PathVariable() String userId){ 
+        User obtainedUser = userService.getUserById(userId);
 
+        userLogger.info(obtainedUser.getEmail());
         return obtainedUser;
     }
 
-    @DeleteMapping("/{id}")
-    public void deleteUserById(@PathVariable("id") String id){
-        userService.deleteUserById(id);
+    @DeleteMapping("/{userId}")
+    public ResponseEntity<ApiResponse>deleteUserById(@PathVariable("userId") String userId){
+        userService.deleteUserById(userId);
+        ApiResponse response = new ApiResponse("User deleted successfully", HttpStatus.OK);
+        return ResponseEntity.ok(response);
     }
 
-    @PutMapping("/update/")
-    public ResponseBody updateUser(){
-
+    @PutMapping("/{userId}")
+    public ResponseEntity updateUser(@PathVariable("userId") String userId, @RequestBody User userData){
+    
     }
 }

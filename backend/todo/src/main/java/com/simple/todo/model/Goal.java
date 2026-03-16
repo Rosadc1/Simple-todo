@@ -15,13 +15,13 @@ public class Goal {
 
     private String goalTitle;
 
-    private List<Todo> todos;
+    private List<String> todoIds;
 
-    public Goal(String goalId, String userId, String goalTitle, List<Todo> todos){
+    public Goal(String goalId, String userId, String goalTitle, List<String> todoIds){
         this.goalId = goalId;
         this.userId = userId;
         this.goalTitle = goalTitle;
-        this.todos = todos;
+        this.todoIds = todoIds;
     }
 
     public String getGoalId(){
@@ -36,8 +36,8 @@ public class Goal {
         return this.userId;    
     }
 
-    public List<Todo> getTodos(){
-        return this.todos;
+    public List<String> getTodoIds(){
+        return this.todoIds;
     }
     
 }

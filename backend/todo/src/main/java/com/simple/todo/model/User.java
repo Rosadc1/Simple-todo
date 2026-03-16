@@ -12,12 +12,12 @@ public class User {
     
     private String email;
 
-    private List<Goal> goals;
+    private List<String> goalIds;
 
 
-    public User(String userId, String email, List<Goal> goals){
+    public User(String userId, String email, List<String> goalIds){
         this.userId = userId;
-        this.goals = goals;
+        this.goalIds = goalIds;
         this.email = email;
     }
 
@@ -29,15 +29,15 @@ public class User {
         return this.email;
     }
 
-    public List<Goal> getGoals(){
-        return this.goals;
+    public List<String> getGoals(){
+        return this.goalIds;
     }
 
     public void setUserId(String id){
         this.userId = id;
     }
 
-    public void setGoals(List<Goal> goals){
-        this.goals = goals;
+    public void setGoals(List<String> goals){
+        this.goalIds = goals;
     }
 }

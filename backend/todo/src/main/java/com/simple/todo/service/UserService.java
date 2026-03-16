@@ -2,6 +2,7 @@ package com.simple.todo.service;
 
 import org.springframework.stereotype.Service;
 
+import com.simple.todo.exception.userexceptions.UserNotFoundException;
 import com.simple.todo.model.User;
 import com.simple.todo.repository.UserRepository;
 
@@ -15,7 +16,7 @@ public class UserService {
     }
 
     public User getUserById(String id){
-        return this.userRepo.getUserById(id);
+        return this.userRepo.getUserById(id).orElseThrow(() -> new UserNotFoundException("User not found"));
     }
 
     public void deleteUserById(String id){

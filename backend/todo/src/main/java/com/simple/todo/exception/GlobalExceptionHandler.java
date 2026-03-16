@@ -5,8 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.lang.IllegalArgumentException;
-import com.simple.todo.exception.UserExceptions.UserNotFoundException;
+import com.simple.todo.exception.userexceptions.UserNotFoundException;
+import com.simple.todo.exception.userexceptions.UserBadRequestException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -19,5 +19,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(UserNotFoundException.class)
     public ResponseEntity<String> handleUserNotFoundException(UserNotFoundException ex) { 
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(UserBadRequestException.class)
+    public ResponseEntity<String> handleUserNotUpdatedException(UserBadRequestException ex){
+        return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
     }
 }
