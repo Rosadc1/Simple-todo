@@ -3,7 +3,7 @@ package com.simple.todo.model;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-@Document
+@Document(collection = "todos")
 public class Todo {
     @Id
     private String todoId;

@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
@@ -17,15 +18,15 @@ import com.simple.todo.model.User;
 import com.simple.todo.service.UserService;
 
 import com.simple.todo.api.ApiResponse;
+import org.springframework.web.bind.annotation.PostMapping;
+
 @RestController
-@RequestMapping("/api/user")
+@RequestMapping("/v1/user")
 public class UserController {
-    private final UserService userService;
+    @Autowired
+    private UserService userService;
     private static final Logger userLogger = LoggerFactory.getLogger(UserController.class); 
 
-    public UserController(UserService userService){
-        this.userService = userService;
-    }
 
     @GetMapping("/{userId}")
     public User getUserById(@PathVariable() String userId){ 
@@ -36,14 +37,23 @@ public class UserController {
     }
 
     @DeleteMapping("/{userId}")
-    public ResponseEntity<ApiResponse>deleteUserById(@PathVariable("userId") String userId){
+    public ResponseEntity<ApiResponse> deleteUserById(@PathVariable() String userId){
         userService.deleteUserById(userId);
         ApiResponse response = new ApiResponse("User deleted successfully", HttpStatus.OK);
         return ResponseEntity.ok(response);
     }
 
     @PutMapping("/{userId}")
-    public ResponseEntity updateUser(@PathVariable("userId") String userId, @RequestBody User userData){
-    
+    public ResponseEntity<ApiResponse> updateUser(@PathVariable() String userId, @RequestBody User userData){
+        userService.updateUserById(userId, userData);
+        ApiResponse response = new ApiResponse("User successfully updated", HttpStatus.OK);
+        return ResponseEntity.ok(response);
     }
+
+    @PostMapping("/create")
+    public ResponseEntity<String> createUser(@RequestBody String email) {   
+        userService.createUser(email);
+        return new ResponseEntity<>("User Sucessfuly Created", HttpStatus.CREATED);
+    }
+    
 }

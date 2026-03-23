@@ -1,23 +1,31 @@
 package com.simple.todo.model;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-@Document
+@Document(collection = "users")
 public class User {
     @Id
     private String userId;
     
     private String email;
 
-    private List<String> goalIds;
+    private List<String> goalIds = new ArrayList<>();
 
+    public User(){
+        
+    }
 
     public User(String userId, String email, List<String> goalIds){
         this.userId = userId;
         this.goalIds = goalIds;
+        this.email = email;
+    }
+
+    public User(String email){
         this.email = email;
     }
 
